@@ -1605,8 +1605,8 @@
                         <input type="text" id="signerName" class="signer-input" placeholder="성함을 입력해 주세요" required="" value="">
                     </div>
                     <div class="signer-field">
-                        <label for="signerPhone" class="signer-label">연락처</label>
-                        <input type="tel" id="signerPhone" class="signer-input" inputmode="tel" maxlength="13" placeholder="010-0000-0000 (선택)" value="">
+                        <label for="signerPhone" class="signer-label">연락처 <span style="color:var(--danger)" aria-hidden="true">*</span></label>
+                        <input type="tel" id="signerPhone" class="signer-input" required aria-required="true" inputmode="tel" maxlength="13" placeholder="010-0000-0000" value="">
                     </div>
                 </div>
             </section>
@@ -2411,6 +2411,11 @@
                 }
 
                 const phone = signerPhone.value.trim();
+                if (!phone) {
+                    showToast("연락처를 입력해 주세요.");
+                    signerPhone.focus();
+                    return;
+                }
                 const signDate = `20${document.getElementById("signYear").value || "__"}년 ${document.getElementById("signMonth").value || "__"}월 ${document.getElementById("signDay").value || "__"}일`;
 
                 // 01 정기 헌금
@@ -2691,5 +2696,6 @@
     </script>
 
 </body></html>
+
 
 
