@@ -1383,6 +1383,10 @@
             .period-choice span { padding:9px 10px; }
             .num-short { width:36px; }
         }
+        .account-notice { margin:0; padding:14px 16px; border:1px solid var(--border-light); border-radius:12px; background:var(--sky-soft); color:var(--navy); font-size:14px; font-weight:700; line-height:1.8; text-align:center; word-break:keep-all; }
+        .account-notice .account-number { white-space:nowrap; font-variant-numeric:tabular-nums; }
+        .account-notice > span { display:inline-block; }
+        @media(max-width:480px) { .account-notice { font-size:13px; padding:12px; } }
     </style>
 </head>
 <body data-deployed="true" data-gas-url="https://script.google.com/macros/s/AKfycbwMs1b1vtbnbLXL0GDQ_aR_cFPGyMkatYXNa08Zh_Y-Wmu--pBjLO-95ztf_aoFK3Rz/exec" class="">
@@ -1612,6 +1616,7 @@
             </section>
 
             <!-- 제출 버튼 -->
+            <p class="account-notice" aria-label="함께하는교회 계좌 안내">함께하는교회 계좌번호 : <span class="account-number">3333-04-9699041</span> <span>카카오뱅크(임채영)</span></p>
             <button type="submit" id="submitBtn" class="submit-btn">약정서 제출하기</button>
         </form>
 
@@ -2513,6 +2518,7 @@
                     lines.push("※ 기도와 마음으로 함께 동참합니다.");
                 }
 
+                lines.push("", "함께하는교회 계좌번호 : 3333-04-9699041 카카오뱅크(임채영)");
                 summaryContent.textContent = lines.join("\n");
                 summaryModal.classList.add("open");
             });
@@ -2696,6 +2702,7 @@
     </script>
 
 </body></html>
+
 
 
 
