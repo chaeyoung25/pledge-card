@@ -274,6 +274,19 @@
             gap: 16px;
         }
 
+        .regular-timing { display:grid; grid-template-columns:minmax(190px,.85fr) minmax(0,1.4fr); gap:18px; width:100%; }
+        .timing-block { min-width:0; }
+        .timing-block > .label-pill { display:inline-block; margin-bottom:10px; }
+        .period-options { display:flex; flex-wrap:wrap; gap:7px; }
+        .period-choice { position:relative; cursor:pointer; }
+        .period-choice input { position:absolute; opacity:0; width:1px; height:1px; }
+        .period-choice span { display:block; border:1.5px solid #cbd5e1; border-radius:8px; padding:8px 11px; color:var(--navy); font-size:14px; font-weight:700; background:white; }
+        .period-choice input:checked + span { color:white; border-color:var(--navy); background:var(--navy); }
+        .period-choice input:focus-visible + span { outline:3px solid #93c5fd; outline-offset:2px; }
+        .period-other { display:flex; align-items:center; gap:8px; margin-top:9px; color:var(--navy); font-size:14px; }
+        .period-other .line-input { width:62px; text-align:center; }
+        @media(max-width:600px) { .regular-timing { grid-template-columns:1fr; gap:16px; } .period-choice span { padding:10px 14px; } }
+
         .amount-grid {
             flex: 1 1 auto;
             display: grid;
@@ -1353,19 +1366,19 @@
     <main class="card-container">
         <!-- 상단 네이비 곡선 배너 -->
         <div class="top-banner">
-            <span class="top-banner-text editable-text" data-edit-id="topBannerText" style="font-size: 18px; transform: translate(0px, 4px);" data-tx="0" data-ty="4">함께하는교회 세움 파트너십 카드</span>
+            <span class="top-banner-text editable-text" data-edit-id="topBannerText">함께하는교회 세움 파트너십 카드</span>
         </div>
 
         <form id="pledgeForm" class="card-body" novalidate="">
             <!-- 헤더 영역 -->
             <header class="header-section">
                 <div class="header-text">
-                    <div class="header-subtitle editable-text" data-edit-id="headerSubtitle" data-tx="26" data-ty="-2" style="transform: translate(26px, -2px);">BUILDING TOGETHER</div>
-                    <h1 class="header-title editable-text" data-edit-id="headerTitle" data-tx="24" data-ty="0" style="transform: translate(24px, 0px);"><span class="accent-teal">함께,</span> 교회를 세우다</h1>
-                    <p class="header-desc editable-text" data-edit-id="headerDesc" data-tx="27" data-ty="0" style="transform: translate(27px, 0px);">하나님께서 세워 가시는 교회,<br>그 은혜의 여정에 우리의 마음을 더합니다.</p>
+                    <div class="header-subtitle editable-text" data-edit-id="headerSubtitle">BUILDING TOGETHER</div>
+                    <h1 class="header-title editable-text" data-edit-id="headerTitle"><span class="accent-teal">함께,</span> 교회를 세우다</h1>
+                    <p class="header-desc editable-text" data-edit-id="headerDesc">하나님께서 세워 가시는 교회,<br>그 은혜의 여정에 우리의 마음을 더합니다.</p>
                 </div>
                 <div class="header-visual">
-                    <div class="editable-image church-img-wrap" data-image-id="churchSvg" style="width: 188px;">
+                    <div class="editable-image church-img-wrap" data-image-id="churchSvg">
                         <svg viewBox="0 0 220 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="교회와 예수님 일러스트">
                             <!-- 십자가 -->
                             <path d="M110 10V40M97 22H123" stroke="#9ec0d4" stroke-width="6" stroke-linecap="round"></path>
@@ -1403,9 +1416,9 @@
                         </div>
                     </div>
 
-                    <div class="regular-row">
-                        <span class="label-pill editable-text" data-edit-id="sec01StartLabel">시작 시기</span>
-                        <div style="display:flex; flex-direction:column; gap:12px; flex:1; min-width:0;">
+                    <div class="regular-timing">
+                        <div class="timing-block">
+                            <span class="label-pill editable-text" data-edit-id="sec01StartLabel">시작 시기</span>
                             <div class="date-inline">
                                 <span>20</span>
                                 <input type="text" id="regStartYear" class="line-input num-short" inputmode="numeric" maxlength="2" aria-label="정기 헌금 시작 연도" value="">
@@ -1413,6 +1426,24 @@
                                 <input type="text" id="regStartMonth" class="line-input num-short" inputmode="numeric" maxlength="2" aria-label="정기 헌금 시작 월" value="">
                                 <span>월 부터</span>
                             </div>
+                        </div>
+                        <div class="timing-block" role="group" aria-labelledby="regPeriodLabel">
+                            <span id="regPeriodLabel" class="label-pill editable-text" data-edit-id="sec01PeriodLabel">헌금 기간</span>
+                            <div class="period-options">
+                                <label class="period-choice"><input type="radio" name="regPeriod" value="1"><span>1년</span></label>
+                                <label class="period-choice"><input type="radio" name="regPeriod" value="2"><span>2년</span></label>
+                                <label class="period-choice"><input type="radio" name="regPeriod" value="3"><span>3년</span></label>
+                                <label class="period-choice"><input type="radio" name="regPeriod" value="4"><span>4년</span></label>
+                                <label class="period-choice"><input type="radio" name="regPeriod" value="5"><span>5년</span></label>
+                            </div>
+                            <div class="period-other">
+                                <label class="custom-check-label"><input type="radio" name="regPeriod" value="other" id="regPeriodOther"><span>기타</span></label>
+                                <input type="text" id="regPeriodYears" class="line-input" inputmode="numeric" maxlength="3" aria-label="기타 헌금 기간 (년)" value=""><span>년</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div>
                             <div class="other-amount-row">
                                 <label class="custom-check-label">
                                     <input type="checkbox" id="regOtherCheck">
@@ -1483,7 +1514,7 @@
             <!-- 비전 섹션 -->
             <section class="vision-section">
                 <div class="vision-visual">
-                    <div class="editable-image sprout-img-wrap" data-image-id="sproutSvg" style="width: 263px; transform: translate(22px, 0px);" data-tx="22" data-ty="0">
+                    <div class="editable-image sprout-img-wrap" data-image-id="sproutSvg">
                         <svg viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="새싹 일러스트">
                             <!-- 흙 -->
                             <path d="M16 116C34 94 74 92 110 95C146 92 186 94 204 116C180 124 40 124 16 116Z" fill="#9c7a56"></path>
@@ -1504,9 +1535,9 @@
                     </div>
                 </div>
                 <div class="vision-text">
-                    <h3 class="vision-title editable-text" data-edit-id="visionTitle" data-tx="59" data-ty="-4" style="font-size: 30px; transform: translate(59px, -4px);">우리가 함께 <span class="accent-teal">꿈꾸는 교회</span></h3>
-                    <p class="vision-body editable-text" data-edit-id="visionBody" data-tx="64" data-ty="2" style="transform: translate(64px, 2px);">한 영혼이 주님께 돌아오고,<br>상처 입은 가정이 복음으로 회복되며,<br>다음 세대가 믿음 위에 굳게 세워지는 교회.</p>
-                    <p class="vision-closing editable-text" data-edit-id="visionClosing" data-tx="62" data-ty="9" style="transform: translate(62px, 9px);">그 아름다운 사명이 이루어지도록<br>우리의 마음과 기도와 헌신을 함께 모아 주십시오.</p>
+                    <h3 class="vision-title editable-text" data-edit-id="visionTitle">우리가 함께 <span class="accent-teal">꿈꾸는 교회</span></h3>
+                    <p class="vision-body editable-text" data-edit-id="visionBody">한 영혼이 주님께 돌아오고,<br>상처 입은 가정이 복음으로 회복되며,<br>다음 세대가 믿음 위에 굳게 세워지는 교회.</p>
+                    <p class="vision-closing editable-text" data-edit-id="visionClosing">그 아름다운 사명이 이루어지도록<br>우리의 마음과 기도와 헌신을 함께 모아 주십시오.</p>
                 </div>
             </section>
 
@@ -1549,7 +1580,15 @@
         <!-- 하단 푸터 -->
         <footer class="card-footer">
             <div class="footer-denom editable-text" data-edit-id="footerDenom"><br></div>
-            <div id="footerLogoSlot" class="editable-image footer-logo-wrap" data-image-id="footerLogo" title="함께하는교회 로고" style="width: 228px;"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAmIAAABQCAMAAACNpelbAAADAFBMVEVMaXH///////////////////////////////////////////////////////////9xx8hvxsfteYe11nbtcnxvxsf4sxD8yBn8yRoBsaDtb3j6vRRrxcRgwr7tdH/teIVmxML7xRhNvbaq0HDrYWH7whay1HTtdoP3sA74sg89urGXxWbsaG32qgoVtKYXtadZwLpxx8jteYe11na11nZxx8i11nb8yRr8xxn8xxlqxcT6wBVawLthwr9hwr9ZwLyx03Kqz24vuKz4tBD1oAT3rw2fyWpTvrfsaW2XxWTsbnbsaW33shALs6QQtKV0tFZAu7JKvbW11na11nbteYdxx8j8yRv6vRT7whf8yRpoxMPteIbtdYJmw8L7whf6wRbtdoPteIb5uxPtdoP6wRZXv7n5uRJkw8Bewb2x03Ow03Kw03Kw03LrYmOu0XGy1HSrz29NvbbrYWGpz25IvLT////////rZGaiy2v1pghprlL0nQJprlKiy2twslV5tlhwslV/uVqPwWGfyWqFvF0BsaElt6sdtagBsaGcyGgMs6PrZmn1pggdtajsb3kBsaHsbnbsbnb1pgiPwWH3shB5tliLvl/3rw6FvF32qwt/uVr3shD3rw4tuK02ua7ZzUr////teYdxx8j8yRq11nbteIa01nZwxsjtdoPtd4X7xhn8yBpwxsdtxsZoxMNqxcRuxsftdYKt0XCrz2/tdYD6vRSpz26mzW3tdH/5uxP5uRL6vxVewb1bwLtav7pXv7nsc36u0XFTvreiy2v4tRD6wRZhwr77whew03L7xBhiwr+x03PteYZlw8Fkw8D7xRi11XW01XWz1HWz1HSy1HRNvbb8xxpmw8JsxcVvxsY+urFIvLRDu7M2ua4tuK0lt6vscnwdtaj8yRufyWoUtKbscXqcyGjsb3kMs6OZxmXsbnbsbXSVw2T3shDsbHLsam8BsaGPwWGLvl/raGyFvF3rZmn3rw5/uVrrZGZ5tlhwslXrYmP2qwtprlL1pgj1ogbA4PRoAAAAoHRSTlMA0CBgEPAwgEDAoOCQcFCwwEDAgMDAQMBAQBBAwMBggMBAQBCAECDwEPBAQEBgEDDAMHAw8KBw4GCAENDwYPAwgGAgcMCw0MCQoOCggKDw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" alt="사용자 업로드 이미지"></div>
+            <div id="footerLogoSlot" class="editable-image footer-logo-wrap" data-image-id="footerLogo" title="함께하는교회 로고">
+                <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="함께하는교회 로고">
+                    <rect x="15" y="4" width="10" height="12" rx="2.5" fill="#f7c948"></rect>
+                    <rect x="4" y="15" width="12" height="10" rx="2.5" fill="#f06a6a"></rect>
+                    <rect x="24" y="15" width="12" height="10" rx="2.5" fill="#5bb5e5"></rect>
+                    <rect x="15" y="24" width="10" height="12" rx="2.5" fill="#56c596"></rect>
+                    <rect x="15" y="15" width="10" height="10" rx="1.5" fill="#ffffff" fill-opacity="0.25"></rect>
+                </svg>
+            </div>
             <div class="footer-church editable-text" data-edit-id="footerChurch"><br></div>
         </footer>
     </main>
@@ -1746,6 +1785,16 @@
                     signerPhone.value = `${digits.slice(0, 3)}-${digits.slice(3, 7)}-${digits.slice(7)}`;
                 }
             });
+
+            const periodYears = document.getElementById("regPeriodYears");
+            periodYears.addEventListener("input", () => {
+                periodYears.value = periodYears.value.replace(/[^0-9]/g, "").slice(0,3);
+                if (periodYears.value) document.getElementById("regPeriodOther").checked = true;
+            });
+            document.querySelectorAll('input[name="regPeriod"]').forEach(radio => radio.addEventListener("change", () => {
+                if (radio.value === "other") periodYears.focus();
+                else periodYears.value = "";
+            }));
 
             // 01 정기 헌금 금액 버튼 선택/해제
             regularAmountGrid.addEventListener("click", (e) => {
@@ -2342,7 +2391,15 @@
                 } else if (regOtherCheck.checked && regOtherAmount.value.trim()) {
                     regAmountStr = regOtherAmount.value.trim() + "원";
                 }
-                const regStartStr = `20${document.getElementById("regStartYear").value || "__"}년 ${document.getElementById("regStartMonth").value || "__"}월부터`;
+                const chosenPeriod = document.querySelector('input[name="regPeriod"]:checked');
+                const periodValue = chosenPeriod ? (chosenPeriod.value === "other" ? periodYears.value.trim() : chosenPeriod.value) : "";
+                if (regAmountStr && chosenPeriod && (!periodValue || Number(periodValue) < 1)) {
+                    showToast("기타 헌금 기간을 1년 이상으로 입력해 주세요.");
+                    periodYears.focus();
+                    return;
+                }
+                const periodText = periodValue ? ` / 헌금 기간: ${Number(periodValue)}년` : "";
+                const regStartStr = `20${document.getElementById("regStartYear").value || "__"}년 ${document.getElementById("regStartMonth").value || "__"}월부터${periodText}`;
 
                 // 02 일시 헌금
                 const oneTimeAmt = document.getElementById("oneTimeAmount").value.trim();
@@ -2530,7 +2587,7 @@
                 cloneDoc.querySelectorAll("input[type='text'], input[type='tel']").forEach((inp) => {
                     inp.setAttribute("value", "");
                 });
-                cloneDoc.querySelectorAll("input[type='checkbox']").forEach((chk) => {
+                cloneDoc.querySelectorAll("input[type='checkbox'], input[type='radio']").forEach((chk) => {
                     chk.removeAttribute("checked");
                 });
                 cloneDoc.querySelectorAll(".amount-btn.active").forEach((btn) => {
