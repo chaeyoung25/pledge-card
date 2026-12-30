@@ -1,0 +1,2614 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+
+
+
+
+
+
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>함께하는교회 세움 파트너십 온라인 약정서</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+    <style>
+        /* =========================================================
+           1. 전역 초기화 및 기본 스타일 (넘침 방지)
+           ========================================================= */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #233863;
+            --navy-dark: #1a2b4d;
+            --teal: #0d7a78;
+            --sky-bar: #dce8f5;
+            --sky-soft: #eef4fa;
+            --border-light: #d7e2ee;
+            --text-main: #1e355e;
+            --text-sub: #475569;
+            --bg-page: #f0f4f8;
+            --accent-blue: #2563eb;
+            --danger: #e11d48;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100%;
+            overflow-x: hidden;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.5;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 28px 16px 80px;
+            transition: padding-top 0.2s ease;
+        }
+
+        body.edit-mode {
+            padding-top: 76px;
+        }
+
+        /* =========================================================
+           2. 카드 메인 컨테이너
+           ========================================================= */
+        .card-container {
+            width: 100%;
+            max-width: 760px;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 14px 36px rgba(30, 53, 94, 0.1);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* 상단 네이비 곡선 배너 */
+        .top-banner {
+            position: relative;
+            background: var(--navy);
+            color: #ffffff;
+            padding: 14px 28px 22px;
+            text-align: right;
+            overflow: hidden;
+        }
+
+        .top-banner::after {
+            content: "";
+            position: absolute;
+            left: -5%;
+            bottom: -18px;
+            width: 68%;
+            height: 36px;
+            background: #ffffff;
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+            pointer-events: none;
+        }
+
+        .top-banner-text {
+            position: relative;
+            z-index: 1;
+            display: inline-block;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .card-body {
+            padding: 16px 32px 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* =========================================================
+           3. 헤더 영역 (타이틀 + 교회 일러스트)
+           ========================================================= */
+        .header-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .header-text {
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+
+        .header-subtitle {
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            color: var(--navy);
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .header-title {
+            margin: 0 0 12px;
+            font-size: 36px;
+            font-weight: 900;
+            line-height: 1.2;
+            letter-spacing: -0.03em;
+            color: var(--text-main);
+        }
+
+        .header-title .accent-teal {
+            color: var(--teal);
+        }
+
+        .header-desc {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 600;
+            color: #2b4470;
+            line-height: 1.6;
+        }
+
+        .header-visual {
+            flex: 0 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .church-img-wrap {
+            width: 180px;
+            max-width: 100%;
+        }
+
+        .church-img-wrap svg,
+        .church-img-wrap img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* =========================================================
+           4. 섹션 공통 카드 스타일 (01, 02, 03)
+           ========================================================= */
+        .pledge-section {
+            border: 1px solid var(--border-light);
+            border-radius: 14px;
+            overflow: hidden;
+            background: #ffffff;
+        }
+
+        .section-header {
+            background: var(--sky-bar);
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .section-header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--navy);
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 6px;
+            letter-spacing: 0.04em;
+        }
+
+        .section-title {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--navy);
+            margin: 0;
+        }
+
+        .section-content {
+            padding: 18px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .label-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--sky-soft);
+            color: var(--navy);
+            font-size: 13px;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 8px;
+            white-space: nowrap;
+            min-width: 92px;
+        }
+
+        /* 입력창 공통 */
+        .line-input {
+            border: none;
+            border-bottom: 2px solid #cbd5e1;
+            background: transparent;
+            color: var(--navy);
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 700;
+            padding: 4px 6px;
+            outline: none;
+            transition: border-color 0.15s ease;
+        }
+
+        .line-input:focus {
+            border-bottom-color: var(--navy);
+        }
+
+        .num-short {
+            width: 44px;
+            text-align: center;
+        }
+
+        /* =========================================================
+           5. 섹션 01: 정기 헌금
+           ========================================================= */
+        .regular-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .amount-grid {
+            flex: 1 1 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            width: 100%;
+        }
+
+        .amount-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 12px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            background: #ffffff;
+            color: var(--navy);
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            user-select: none;
+        }
+
+        .amount-btn:hover {
+            border-color: var(--navy);
+            background: #f8fafc;
+        }
+
+        .amount-btn .check-box {
+            width: 16px;
+            height: 16px;
+            border: 1.8px solid #94a3b8;
+            border-radius: 4px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: transparent;
+            transition: all 0.15s ease;
+            flex-shrink: 0;
+        }
+
+        .amount-btn.active {
+            background: var(--navy);
+            border-color: var(--navy);
+            color: #ffffff;
+            box-shadow: 0 4px 10px rgba(35, 56, 99, 0.2);
+        }
+
+        .amount-btn.active .check-box {
+            background: #ffffff;
+            border-color: #ffffff;
+            color: var(--navy);
+        }
+
+        .other-amount-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-top: 2px;
+        }
+
+        .custom-check-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--navy);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .custom-check-label input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--navy);
+            cursor: pointer;
+        }
+
+        .amount-input-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .amount-input-wrap .line-input {
+            width: 150px;
+            text-align: right;
+        }
+
+        .date-inline {
+            display: inline-flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 4px;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        /* =========================================================
+           6. 섹션 02: 일시 헌금
+           ========================================================= */
+        .onetime-grid {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 16px 24px;
+        }
+
+        .onetime-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* =========================================================
+           7. 섹션 03: 후원 물품 (기본 2개, 추가/삭제 지원)
+           ========================================================= */
+        .add-item-btn {
+            background: #ffffff;
+            color: var(--navy);
+            border: 1.5px solid var(--navy);
+            border-radius: 8px;
+            padding: 5px 12px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .add-item-btn:hover {
+            background: var(--navy);
+            color: #ffffff;
+        }
+
+        .items-table-head {
+            display: grid;
+            grid-template-columns: 5fr 2fr 4fr 44px;
+            gap: 10px;
+            background: var(--sky-soft);
+            padding: 9px 12px;
+            border-radius: 10px 10px 0 0;
+            border: 1px solid var(--border-light);
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--navy);
+            text-align: center;
+        }
+
+        .items-list {
+            border: 1px solid var(--border-light);
+            border-top: none;
+            border-radius: 0 0 10px 10px;
+            overflow: hidden;
+        }
+
+        .item-row {
+            display: grid;
+            grid-template-columns: 5fr 2fr 4fr 44px;
+            gap: 10px;
+            align-items: center;
+            padding: 10px 12px;
+            background: #ffffff;
+            border-bottom: 1px solid #e6edf5;
+        }
+
+        .item-row:last-child {
+            border-bottom: none;
+        }
+
+        .item-cell {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .item-cell-date {
+            justify-content: center;
+        }
+
+        .item-mobile-label {
+            display: none;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-sub);
+            width: 56px;
+            flex-shrink: 0;
+        }
+
+        .item-mobile-top {
+            display: none;
+        }
+
+        .item-input {
+            width: 100%;
+            min-width: 0;
+            padding: 8px 10px;
+            border: 1.5px solid #dbe4ee;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--navy);
+            background: #ffffff;
+            outline: none;
+            transition: border-color 0.15s ease;
+        }
+
+        .item-input:focus {
+            border-color: var(--navy);
+        }
+
+        .item-qty-input {
+            text-align: center;
+        }
+
+        .remove-row-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            margin: 0 auto;
+            border: none;
+            border-radius: 8px;
+            background: transparent;
+            color: #94a3b8;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .remove-row-btn:hover {
+            background: #fff1f2;
+            color: var(--danger);
+        }
+
+        /* =========================================================
+           8. 비전 섹션 & 성경 구절 배너
+           ========================================================= */
+        .vision-section {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            padding: 8px 4px;
+        }
+
+        .vision-visual {
+            flex: 0 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sprout-img-wrap {
+            width: 190px;
+            max-width: 100%;
+        }
+
+        .sprout-img-wrap svg,
+        .sprout-img-wrap img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .vision-text {
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+
+        .vision-title {
+            margin: 0 0 10px;
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            color: var(--navy);
+        }
+
+        .vision-title .accent-teal {
+            color: var(--teal);
+        }
+
+        .vision-body {
+            margin: 0 0 10px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #334155;
+            line-height: 1.65;
+        }
+
+        .vision-closing {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--navy);
+            line-height: 1.6;
+        }
+
+        /* 붓터치 느낌 성경 구절 배너 */
+        .verse-banner {
+            background: linear-gradient(135deg, #1d325a 0%, #274375 50%, #1d325a 100%);
+            color: #ffffff;
+            text-align: center;
+            padding: 13px 20px;
+            border-radius: 999px 14px 999px 14px / 14px 999px 14px 999px;
+            box-shadow: 0 6px 16px rgba(35, 56, 99, 0.16);
+        }
+
+        .verse-text {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        /* =========================================================
+           9. 하단 작성자 정보 박스 (엄격한 Grid, 넘침 제로)
+           ========================================================= */
+        .signer-box {
+            background: #f4f7fa;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .signer-date-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .signer-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            width: 100%;
+        }
+
+        .signer-field {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+            width: 100%;
+        }
+
+        .signer-label {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--navy);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .req-star {
+            color: var(--danger);
+        }
+
+        .signer-input {
+            flex: 1 1 0%;
+            min-width: 0;
+            width: 100%;
+            padding: 10px 12px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            background: #ffffff;
+            color: var(--navy);
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            outline: none;
+            transition: border-color 0.15s ease;
+        }
+
+        .signer-input:focus {
+            border-color: var(--navy);
+        }
+
+        /* 제출 버튼 */
+        .submit-btn {
+            width: 100%;
+            padding: 16px 20px;
+            border: none;
+            border-radius: 12px;
+            background: var(--navy);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 17px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(35, 56, 99, 0.22);
+            transition: background 0.15s ease, transform 0.1s ease;
+        }
+
+        .submit-btn:hover {
+            background: var(--navy-dark);
+        }
+
+        .submit-btn:active {
+            transform: scale(0.99);
+        }
+
+        /* =========================================================
+           10. 하단 푸터 (크기 엄격 제한)
+           ========================================================= */
+        .card-footer {
+            background: var(--navy);
+            color: #ffffff;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            user-select: none;
+        }
+
+        .footer-denom {
+            font-size: 11px;
+            font-weight: 700;
+            line-height: 1.25;
+            text-align: right;
+            color: #dbeafe;
+            white-space: pre-line;
+        }
+
+        .footer-logo-wrap {
+            width: 36px;
+            height: 36px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .footer-logo-wrap svg,
+        .footer-logo-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .footer-church {
+            font-size: 21px;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+        }
+
+        /* =========================================================
+           11. 관리자 편집 모드 UI (플로팅 버튼, 상단 바, 핸들)
+           ========================================================= */
+        .floating-edit-btn {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 900;
+            background: #0f172a;
+            color: #ffffff;
+            border: none;
+            border-radius: 999px;
+            padding: 12px 18px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.28);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: transform 0.15s ease, background 0.15s ease;
+        }
+
+        .floating-edit-btn:hover {
+            background: #1e293b;
+            transform: translateY(-2px);
+        }
+
+        body[data-deployed="true"] .floating-edit-btn {
+            display: none;
+        }
+
+        body[data-deployed="true"].unlock-edit .floating-edit-btn {
+            display: inline-flex;
+        }
+
+        body.edit-mode .floating-edit-btn {
+            display: none !important;
+        }
+
+        .admin-toolbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: #0f172a;
+            color: #ffffff;
+            padding: 10px 16px;
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+        }
+
+        body.edit-mode .admin-toolbar {
+            display: flex;
+        }
+
+        .admin-status {
+            font-size: 13px;
+            font-weight: 700;
+            color: #93c5fd;
+            background: rgba(37, 99, 235, 0.2);
+            padding: 6px 12px;
+            border-radius: 8px;
+        }
+
+        .admin-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .admin-btn {
+            border: none;
+            border-radius: 8px;
+            padding: 7px 12px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity 0.15s ease;
+        }
+
+        .admin-btn:hover {
+            opacity: 0.9;
+        }
+
+        .admin-btn-export {
+            background: #2563eb;
+            color: #ffffff;
+        }
+
+        .admin-btn-reset {
+            background: #475569;
+            color: #ffffff;
+        }
+
+        .admin-btn-done {
+            background: #10b981;
+            color: #ffffff;
+        }
+
+        .admin-btn-sync {
+            background: #7c3aed;
+            color: #ffffff;
+        }
+
+        /* 연동 및 데이터 관리 모달 전용 스타일 */
+        .modal-box-lg {
+            max-width: 560px;
+            max-height: 88vh;
+            overflow-y: auto;
+        }
+
+        .sync-section {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .sync-section-title {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--navy);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .sync-desc {
+            margin: 0;
+            font-size: 12.5px;
+            color: #475569;
+            line-height: 1.5;
+        }
+
+        .sync-input-row {
+            display: flex;
+            gap: 8px;
+            width: 100%;
+        }
+
+        .sync-input {
+            flex: 1 1 0%;
+            min-width: 0;
+            padding: 9px 12px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 13px;
+            color: var(--navy);
+            background: #ffffff;
+            outline: none;
+        }
+
+        .sync-input:focus {
+            border-color: var(--navy);
+        }
+
+        .sync-btn {
+            border: none;
+            border-radius: 8px;
+            padding: 9px 14px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: opacity 0.15s ease;
+        }
+
+        .sync-btn:hover {
+            opacity: 0.9;
+        }
+
+        .sync-btn-primary {
+            background: var(--navy);
+            color: #ffffff;
+        }
+
+        .sync-btn-excel {
+            background: #15803d;
+            color: #ffffff;
+            width: 100%;
+            padding: 11px 14px;
+            font-size: 14px;
+        }
+
+        .sync-btn-copy {
+            background: #334155;
+            color: #ffffff;
+        }
+
+        .sync-code-box {
+            width: 100%;
+            height: 150px;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background: #0f172a;
+            color: #e2e8f0;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 11.5px;
+            line-height: 1.45;
+            resize: vertical;
+            outline: none;
+        }
+
+        .sync-badge {
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .submit-btn:disabled {
+            background: #64748b;
+            cursor: not-allowed;
+            opacity: 0.85;
+        }
+
+        /* 편집 가능 요소 공통 */
+        .editable-text,
+        .editable-image {
+            position: relative;
+        }
+
+        body.edit-mode .editable-text:hover,
+        body.edit-mode .editable-image:hover {
+            outline: 1.5px dashed rgba(37, 99, 235, 0.65);
+            outline-offset: 3px;
+            cursor: move;
+        }
+
+        body.edit-mode .edit-selected {
+            outline: 2px solid var(--accent-blue) !important;
+            outline-offset: 3px;
+            z-index: 40;
+        }
+
+        body.edit-mode .editable-text[contenteditable="true"] {
+            cursor: text !important;
+            background: rgba(219, 234, 254, 0.35);
+            border-radius: 4px;
+        }
+
+        /* 선택 시 동적으로 붙는 미니 툴바 & 리사이즈 핸들 */
+        .edit-mini-bar {
+            position: absolute;
+            bottom: calc(100% + 10px);
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 80;
+            background: #0f172a;
+            color: #ffffff;
+            padding: 4px 6px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            white-space: nowrap;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .edit-mini-bar button {
+            background: #1e293b;
+            color: #ffffff;
+            border: 1px solid #334155;
+            border-radius: 5px;
+            padding: 3px 7px;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .edit-mini-bar button:hover {
+            background: #2563eb;
+            border-color: #2563eb;
+        }
+
+        .edit-dim-badge {
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(15, 23, 42, 0.85);
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 4px;
+            white-space: nowrap;
+            pointer-events: none;
+            z-index: 80;
+        }
+
+        .resize-handle {
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            background: var(--accent-blue);
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+            z-index: 85;
+            touch-action: none;
+        }
+
+        .resize-handle.nw { top: -8px; left: -8px; cursor: nwse-resize; }
+        .resize-handle.ne { top: -8px; right: -8px; cursor: nesw-resize; }
+        .resize-handle.sw { bottom: -8px; left: -8px; cursor: nesw-resize; }
+        .resize-handle.se { bottom: -8px; right: -8px; cursor: nwse-resize; }
+
+        .text-resize-handle {
+            position: absolute;
+            right: -10px;
+            bottom: -10px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--accent-blue);
+            color: #ffffff;
+            border: 2px solid #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 900;
+            cursor: nwse-resize;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+            z-index: 85;
+            user-select: none;
+            touch-action: none;
+        }
+
+        /* =========================================================
+           12. 모달 및 토스트 알림
+           ========================================================= */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 1200;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 480px;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 20px 45px rgba(15, 23, 42, 0.28);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .modal-title {
+            margin: 0;
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--navy);
+        }
+
+        .modal-summary {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 14px;
+            font-size: 13.5px;
+            line-height: 1.65;
+            color: #1e293b;
+            white-space: pre-wrap;
+            max-height: 50vh;
+            overflow-y: auto;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        .modal-btn {
+            border: none;
+            border-radius: 10px;
+            padding: 10px 16px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .modal-btn-primary {
+            background: var(--navy);
+            color: #ffffff;
+            flex: 1;
+        }
+
+        .modal-btn-secondary {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .modal-btn-danger {
+            background: var(--danger);
+            color: #ffffff;
+        }
+
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: 28px;
+            transform: translateX(-50%) translateY(20px);
+            background: #0f172a;
+            color: #ffffff;
+            padding: 11px 18px;
+            border-radius: 999px;
+            font-size: 13.5px;
+            font-weight: 700;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            z-index: 1300;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* =========================================================
+           13. 반응형 미디어 쿼리 (태블릿 / 모바일)
+           ========================================================= */
+        @media (max-width: 640px) {
+            body {
+                padding: 0 0 72px;
+            }
+
+            body.edit-mode {
+                padding-top: 108px;
+            }
+
+            .card-container {
+                border-radius: 0;
+                box-shadow: none;
+            }
+
+            .top-banner {
+                padding: 12px 18px 20px;
+            }
+
+            .card-body {
+                padding: 14px 16px 26px;
+                gap: 20px;
+            }
+
+            .header-section {
+                flex-direction: column;
+                text-align: center;
+                gap: 16px;
+            }
+
+            .header-title {
+                font-size: 28px;
+            }
+
+            .church-img-wrap {
+                width: 150px;
+            }
+
+            .regular-row {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .amount-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            /* 03 후원 물품 모바일 카드형 변환 */
+            .items-table-head {
+                display: none;
+            }
+
+            .items-list {
+                border: none;
+                border-radius: 0;
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .item-row {
+                grid-template-columns: 1fr;
+                gap: 10px;
+                padding: 14px;
+                border: 1px solid var(--border-light);
+                border-radius: 12px;
+                background: #f8fbff;
+            }
+
+            .item-row:last-child {
+                border-bottom: 1px solid var(--border-light);
+            }
+
+            .item-mobile-top {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 2px;
+            }
+
+            .item-mobile-title {
+                font-size: 12px;
+                font-weight: 800;
+                color: var(--teal);
+            }
+
+            .item-desktop-remove {
+                display: none;
+            }
+
+            .item-mobile-label {
+                display: inline-block;
+            }
+
+            .item-cell-date {
+                justify-content: flex-start;
+            }
+
+            .vision-section {
+                flex-direction: column;
+                text-align: center;
+                gap: 16px;
+            }
+
+            .sprout-img-wrap {
+                width: 160px;
+            }
+
+            .vision-title {
+                font-size: 21px;
+            }
+
+            .signer-box {
+                padding: 16px;
+            }
+
+            .signer-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .sync-input-row {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body data-deployed="true" data-gas-url="https://script.google.com/macros/s/AKfycbwMs1b1vtbnbLXL0GDQ_aR_cFPGyMkatYXNa08Zh_Y-Wmu--pBjLO-95ztf_aoFK3Rz/exec" class="">
+
+    <!-- 관리자 편집 모드 상단 툴바 -->
+    <div id="adminToolbar" class="admin-toolbar" aria-label="관리자 편집 도구">
+        <div class="admin-status">편집 모드 (클릭: 이동/크기조절 · 더블클릭: 글자수정)</div>
+        <div class="admin-actions">
+            <button type="button" id="btnOpenSync" class="admin-btn admin-btn-sync">🔗 메일·시트 연동 &amp; 엑셀</button>
+            <button type="button" id="btnExportHtml" class="admin-btn admin-btn-export">📦 배포용 HTML 파일 저장</button>
+            <button type="button" id="btnResetAll" class="admin-btn admin-btn-reset">↺ 초기화</button>
+            <button type="button" id="btnFinishEdit" class="admin-btn admin-btn-done">✓ 편집 완료</button>
+        </div>
+    </div>
+
+    <!-- 이미지 업로드용 숨김 입력 -->
+    <input type="file" id="hiddenImageInput" accept="image/*" style="display: none;">
+
+    <!-- 메인 약정서 카드 -->
+    <main class="card-container">
+        <!-- 상단 네이비 곡선 배너 -->
+        <div class="top-banner">
+            <span class="top-banner-text editable-text" data-edit-id="topBannerText">함께하는교회 세움 파트너십 카드</span>
+        </div>
+
+        <form id="pledgeForm" class="card-body" novalidate="">
+            <!-- 헤더 영역 -->
+            <header class="header-section">
+                <div class="header-text">
+                    <div class="header-subtitle editable-text" data-edit-id="headerSubtitle">BUILDING TOGETHER</div>
+                    <h1 class="header-title editable-text" data-edit-id="headerTitle"><span class="accent-teal">함께,</span> 교회를 세우다</h1>
+                    <p class="header-desc editable-text" data-edit-id="headerDesc">하나님께서 세워 가시는 교회,<br>그 은혜의 여정에 우리의 마음을 더합니다.</p>
+                </div>
+                <div class="header-visual">
+                    <div class="editable-image church-img-wrap" data-image-id="churchSvg">
+                        <svg viewBox="0 0 220 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="교회와 예수님 일러스트">
+                            <!-- 십자가 -->
+                            <path d="M110 10V40M97 22H123" stroke="#9ec0d4" stroke-width="6" stroke-linecap="round"></path>
+                            <!-- 지붕 및 벽면 라인 -->
+                            <path d="M18 96L110 40L202 96" stroke="#9ec0d4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path>
+                            <path d="M18 96H34V142" stroke="#9ec0d4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path>
+                            <path d="M202 96H186V142" stroke="#9ec0d4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path>
+                            <!-- JESUS 텍스트 -->
+                            <text x="110" y="124" text-anchor="middle" font-family="Pretendard, sans-serif" font-weight="900" font-size="38" letter-spacing="1">
+                                <tspan fill="#1e355e">JES</tspan><tspan fill="#9b92c2">US</tspan>
+                            </text>
+                        </svg>
+                    </div>
+                </div>
+            </header>
+
+            <!-- 섹션 01: 정기 헌금 -->
+            <section class="pledge-section">
+                <div class="section-header">
+                    <div class="section-header-left">
+                        <span class="section-badge">01</span>
+                        <h2 class="section-title editable-text" data-edit-id="sec01Title">정기 헌금</h2>
+                    </div>
+                </div>
+                <div class="section-content">
+                    <div class="regular-row">
+                        <span class="label-pill editable-text" data-edit-id="sec01AmountLabel">월 약정 금액</span>
+                        <div class="amount-grid" id="regularAmountGrid">
+                            <button type="button" class="amount-btn" data-amount="3만원"><span class="check-box">✓</span><span>3만원</span></button>
+                            <button type="button" class="amount-btn" data-amount="5만원"><span class="check-box">✓</span><span>5만원</span></button>
+                            <button type="button" class="amount-btn" data-amount="10만원"><span class="check-box">✓</span><span>10만원</span></button>
+                            <button type="button" class="amount-btn" data-amount="20만원"><span class="check-box">✓</span><span>20만원</span></button>
+                            <button type="button" class="amount-btn" data-amount="30만원"><span class="check-box">✓</span><span>30만원</span></button>
+                            <button type="button" class="amount-btn" data-amount="50만원"><span class="check-box">✓</span><span>50만원</span></button>
+                        </div>
+                    </div>
+
+                    <div class="regular-row">
+                        <span class="label-pill editable-text" data-edit-id="sec01StartLabel">시작 시기</span>
+                        <div style="display:flex; flex-direction:column; gap:12px; flex:1; min-width:0;">
+                            <div class="date-inline">
+                                <span>20</span>
+                                <input type="text" id="regStartYear" class="line-input num-short" inputmode="numeric" maxlength="2" aria-label="정기 헌금 시작 연도" value="">
+                                <span>년</span>
+                                <input type="text" id="regStartMonth" class="line-input num-short" inputmode="numeric" maxlength="2" aria-label="정기 헌금 시작 월" value="">
+                                <span>월 부터</span>
+                            </div>
+                            <div class="other-amount-row">
+                                <label class="custom-check-label">
+                                    <input type="checkbox" id="regOtherCheck">
+                                    <span>기타</span>
+                                </label>
+                                <div class="amount-input-wrap">
+                                    <span>(</span>
+                                    <input type="text" id="regOtherAmount" class="line-input comma-input" inputmode="numeric" placeholder="금액 직접 입력" aria-label="기타 정기 헌금 금액" value="">
+                                    <span>원 )</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 섹션 02: 일시 헌금 -->
+            <section class="pledge-section">
+                <div class="section-header">
+                    <div class="section-header-left">
+                        <span class="section-badge">02</span>
+                        <h2 class="section-title editable-text" data-edit-id="sec02Title">일시 헌금</h2>
+                    </div>
+                </div>
+                <div class="section-content">
+                    <div class="onetime-grid">
+                        <div class="onetime-item">
+                            <span class="label-pill editable-text" data-edit-id="sec02AmountLabel">약정 금액</span>
+                            <div class="amount-input-wrap">
+                                <input type="text" id="oneTimeAmount" class="line-input comma-input" inputmode="numeric" placeholder="금액 입력" aria-label="일시 헌금 약정 금액" value="">
+                                <span>원</span>
+                            </div>
+                        </div>
+                        <div class="onetime-item">
+                            <span class="label-pill editable-text" data-edit-id="sec02DateLabel">헌금 시기</span>
+                            <div class="date-inline">
+                                <span>20</span>
+                                <input type="text" id="oneTimeYear" class="line-input num-short" inputmode="numeric" maxlength="2" aria-label="일시 헌금 연도" value="">
+                                <span>년</span>
+                                <input type="text" id="oneTimeMonth" class="line-input num-short" inputmode="numeric" maxlength="2" aria-label="일시 헌금 월" value="">
+                                <span>월</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 섹션 03: 후원 물품 -->
+            <section class="pledge-section">
+                <div class="section-header">
+                    <div class="section-header-left">
+                        <span class="section-badge">03</span>
+                        <h2 class="section-title editable-text" data-edit-id="sec03Title">후원 물품</h2>
+                    </div>
+                    <button type="button" id="btnAddItem" class="add-item-btn">+ 품목 추가</button>
+                </div>
+                <div class="section-content" style="gap:0;">
+                    <div class="items-table-head">
+                        <div>품목</div>
+                        <div>수량</div>
+                        <div>헌물 시기</div>
+                        <div>삭제</div>
+                    </div>
+                    <div id="itemsContainer" class="items-list"></div>
+                </div>
+            </section>
+
+            <!-- 비전 섹션 -->
+            <section class="vision-section">
+                <div class="vision-visual">
+                    <div class="editable-image sprout-img-wrap" data-image-id="sproutSvg">
+                        <svg viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="새싹 일러스트">
+                            <!-- 흙 -->
+                            <path d="M16 116C34 94 74 92 110 95C146 92 186 94 204 116C180 124 40 124 16 116Z" fill="#9c7a56"></path>
+                            <path d="M36 112C54 102 82 100 110 103C138 100 166 102 184 112" stroke="#7c5d3e" stroke-width="3" stroke-linecap="round" opacity="0.45"></path>
+                            <!-- 왼쪽 새싹 -->
+                            <path d="M62 102C62 84 61 68 61 52" stroke="#5ea818" stroke-width="4.5" stroke-linecap="round"></path>
+                            <path d="M61 56C44 54 28 42 26 26C44 26 58 38 61 56Z" fill="#82c91e"></path>
+                            <path d="M61 56C76 50 92 38 94 24C77 24 64 38 61 56Z" fill="#6ab016"></path>
+                            <!-- 가운데 새싹 -->
+                            <path d="M112 100C112 80 112 64 112 46" stroke="#5ea818" stroke-width="4.5" stroke-linecap="round"></path>
+                            <path d="M112 52C95 48 83 36 82 22C98 23 110 35 112 52Z" fill="#74b816"></path>
+                            <path d="M112 52C129 48 142 36 144 22C127 23 114 35 112 52Z" fill="#94d82d"></path>
+                            <!-- 오른쪽 새싹 -->
+                            <path d="M164 103C164 88 164 76 164 64" stroke="#5ea818" stroke-width="4" stroke-linecap="round"></path>
+                            <path d="M164 68C150 64 140 54 139 42C153 43 162 54 164 68Z" fill="#82c91e"></path>
+                            <path d="M164 68C178 64 189 54 191 42C176 43 166 54 164 68Z" fill="#6ab016"></path>
+                        </svg>
+                    </div>
+                </div>
+                <div class="vision-text">
+                    <h3 class="vision-title editable-text" data-edit-id="visionTitle">우리가 함께 <span class="accent-teal">꿈꾸는 교회</span></h3>
+                    <p class="vision-body editable-text" data-edit-id="visionBody">한 영혼이 주님께 돌아오고,<br>상처 입은 가정이 복음으로 회복되며,<br>다음 세대가 믿음 위에 굳게 세워지는 교회.</p>
+                    <p class="vision-closing editable-text" data-edit-id="visionClosing">그 아름다운 사명이 이루어지도록<br>우리의 마음과 기도와 헌신을 함께 모아 주십시오.</p>
+                </div>
+            </section>
+
+            <!-- 성경 구절 배너 -->
+            <div class="verse-banner">
+                <p class="verse-text editable-text" data-edit-id="verseText">"그리스도 예수 안에서 함께 지어져 가느니라" 에베소서 2장 22절</p>
+            </div>
+
+            <!-- 하단 작성자 정보 박스 -->
+            <section class="signer-box">
+                <div class="signer-date-row">
+                    <span>작성일 :</span>
+                    <div class="date-inline">
+                        <span>20</span>
+                        <input type="text" id="signYear" class="line-input num-short" inputmode="numeric" maxlength="2" aria-label="작성 연도" value="">
+                        <span>년</span>
+                        <input type="text" id="signMonth" class="line-input num-short" inputmode="numeric" maxlength="2" aria-label="작성 월" value="">
+                        <span>월</span>
+                        <input type="text" id="signDay" class="line-input num-short" inputmode="numeric" maxlength="2" aria-label="작성 일" value="">
+                        <span>일</span>
+                    </div>
+                </div>
+
+                <div class="signer-grid">
+                    <div class="signer-field">
+                        <label for="signerName" class="signer-label">성함 <span class="req-star">*</span></label>
+                        <input type="text" id="signerName" class="signer-input" placeholder="성함을 입력해 주세요" required="" value="">
+                    </div>
+                    <div class="signer-field">
+                        <label for="signerPhone" class="signer-label">연락처</label>
+                        <input type="tel" id="signerPhone" class="signer-input" inputmode="tel" maxlength="13" placeholder="010-0000-0000 (선택)" value="">
+                    </div>
+                </div>
+            </section>
+
+            <!-- 제출 버튼 -->
+            <button type="submit" id="submitBtn" class="submit-btn">약정서 제출하기</button>
+        </form>
+
+        <!-- 하단 푸터 -->
+        <footer class="card-footer">
+            <div class="footer-denom editable-text" data-edit-id="footerDenom"><br></div>
+            <div id="footerLogoSlot" class="editable-image footer-logo-wrap" data-image-id="footerLogo" title="함께하는교회 로고">
+                <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="함께하는교회 로고">
+                    <rect x="15" y="4" width="10" height="12" rx="2.5" fill="#f7c948"></rect>
+                    <rect x="4" y="15" width="12" height="10" rx="2.5" fill="#f06a6a"></rect>
+                    <rect x="24" y="15" width="12" height="10" rx="2.5" fill="#5bb5e5"></rect>
+                    <rect x="15" y="24" width="10" height="12" rx="2.5" fill="#56c596"></rect>
+                    <rect x="15" y="15" width="10" height="10" rx="1.5" fill="#ffffff" fill-opacity="0.25"></rect>
+                </svg>
+            </div>
+            <div class="footer-church editable-text" data-edit-id="footerChurch"><br></div>
+        </footer>
+    </main>
+
+    <!-- 플로팅 편집 모드 진입 버튼 -->
+    <button type="button" id="floatingEditBtn" class="floating-edit-btn">⚙️ 디자인·텍스트 편집</button>
+
+    <!-- 약정서 제출 결과 모달 -->
+    <div id="summaryModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="summaryModalTitle">
+        <div class="modal-box">
+            <h3 id="summaryModalTitle" class="modal-title">🙏 약정서 작성이 완료되었습니다</h3>
+            <div id="summaryContent" class="modal-summary"></div>
+            <div class="modal-actions">
+                <button type="button" id="btnCopySummary" class="modal-btn modal-btn-primary">📋 약정 내용 복사하기</button>
+                <button type="button" id="btnCloseSummary" class="modal-btn modal-btn-secondary">닫기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 초기화 확인 모달 (confirm() 대체) -->
+    <div id="resetModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+        <div class="modal-box">
+            <h3 id="resetModalTitle" class="modal-title">편집 내용 초기화</h3>
+            <p style="margin:0; font-size:14px; color:#475569; line-height:1.6;">수정한 모든 텍스트, 이미지, 크기 및 위치 설정을 기본값으로 되돌리시겠습니까?</p>
+            <div class="modal-actions">
+                <button type="button" id="btnCancelReset" class="modal-btn modal-btn-secondary">취소</button>
+                <button type="button" id="btnConfirmReset" class="modal-btn modal-btn-danger">초기화 실행</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 연동 및 데이터 관리 모달 -->
+    <div id="integrationModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="integrationModalTitle">
+        <div class="modal-box modal-box-lg">
+            <h3 id="integrationModalTitle" class="modal-title">🔗 메일·구글 시트 연동 &amp; 엑셀 관리</h3>
+
+            <!-- 1. 구글 시트 & 이메일 자동 발송 연동 -->
+            <div class="sync-section">
+                <h4 class="sync-section-title">
+                    <span>1. 구글 시트 &amp; 이메일 자동 발송 연동</span>
+                    <span id="gasStatusBadge" class="sync-badge" style="background: rgb(220, 252, 231); color: rgb(21, 128, 61);">연결됨</span>
+                </h4>
+                <p class="sync-desc">구글 스프레드시트에서 배포한 <strong>Google Apps Script 웹 앱 URL</strong>을 입력해 저장하세요. 저장 후 <strong>📦 배포용 HTML 파일 저장</strong>을 누르면 <code>index.html</code> 안에 주소가 영구 포함됩니다.</p>
+                <div class="sync-input-row">
+                    <input type="url" id="gasUrlInput" class="sync-input" placeholder="https://script.google.com/macros/s/.../exec">
+                    <button type="button" id="btnSaveGasUrl" class="sync-btn sync-btn-primary">URL 저장</button>
+                </div>
+            </div>
+
+            <!-- 2. 제출 내역 엑셀(CSV) 다운로드 -->
+            <div class="sync-section">
+                <h4 class="sync-section-title">
+                    <span>2. 제출 내역 엑셀(CSV) 다운로드</span>
+                    <span id="submissionCountText" class="sync-badge">시트 연동됨 (로컬 0건)</span>
+                </h4>
+                <p class="sync-desc">전체 약정 내역은 담당자 구글 계정에서만 확인할 수 있습니다. 아래 버튼으로 시트를 열고 파일 → 다운로드 → Microsoft Excel(.xlsx)을 선택하세요.</p>
+                <button type="button" id="btnDownloadCsv" class="sync-btn sync-btn-excel">📊 비공개 시트 · 엑셀 다운로드</button>
+            </div>
+
+            <!-- 3. Google Apps Script 코드 복사 -->
+            <div class="sync-section">
+                <h4 class="sync-section-title">
+                    <span>3. Google Apps Script 코드 복사</span>
+                    <button type="button" id="btnCopyGasCode" class="sync-btn sync-btn-copy">📋 스크립트 코드 복사</button>
+                </h4>
+                <p class="sync-desc">구글 스프레드시트 상단 메뉴 <strong>[확장 프로그램 &gt; Apps Script]</strong>에 아래 코드를 붙여넣고, <code>ADMIN_EMAIL</code>을 본인 이메일로 바꾼 뒤 <strong>[배포 &gt; 새 배포 &gt; 웹 앱(액세스 권한: 모든 사용자)]</strong>으로 배포하세요.</p>
+                <textarea id="gasCodeBox" class="sync-code-box" readonly=""></textarea>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" id="btnCloseSync" class="modal-btn modal-btn-secondary">닫기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 토스트 메시지 -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        (function () {
+            "use strict";
+
+            const STORAGE_KEY = "hamkke_pledge_card_edits_v3";
+            const GAS_URL_KEY = "hamkke_pledge_gas_url_v1";
+            const SUBMISSIONS_KEY = "hamkke_pledge_submissions_v1";
+
+            // DOM 요소 참조
+            const body = document.body;
+            const pledgeForm = document.getElementById("pledgeForm");
+            const submitBtn = document.getElementById("submitBtn");
+            const regularAmountGrid = document.getElementById("regularAmountGrid");
+            const regOtherCheck = document.getElementById("regOtherCheck");
+            const regOtherAmount = document.getElementById("regOtherAmount");
+            const itemsContainer = document.getElementById("itemsContainer");
+            const btnAddItem = document.getElementById("btnAddItem");
+            const signerPhone = document.getElementById("signerPhone");
+            const footerLogoSlot = document.getElementById("footerLogoSlot");
+
+            // 편집 모드 관련 요소
+            const floatingEditBtn = document.getElementById("floatingEditBtn");
+            const btnOpenSync = document.getElementById("btnOpenSync");
+            const btnExportHtml = document.getElementById("btnExportHtml");
+            const btnResetAll = document.getElementById("btnResetAll");
+            const btnFinishEdit = document.getElementById("btnFinishEdit");
+            const hiddenImageInput = document.getElementById("hiddenImageInput");
+
+            // 모달 및 토스트
+            const summaryModal = document.getElementById("summaryModal");
+            const summaryContent = document.getElementById("summaryContent");
+            const btnCopySummary = document.getElementById("btnCopySummary");
+            const btnCloseSummary = document.getElementById("btnCloseSummary");
+            const resetModal = document.getElementById("resetModal");
+            const btnCancelReset = document.getElementById("btnCancelReset");
+            const btnConfirmReset = document.getElementById("btnConfirmReset");
+            const integrationModal = document.getElementById("integrationModal");
+            const gasUrlInput = document.getElementById("gasUrlInput");
+            const gasStatusBadge = document.getElementById("gasStatusBadge");
+            const btnSaveGasUrl = document.getElementById("btnSaveGasUrl");
+            const submissionCountText = document.getElementById("submissionCountText");
+            const btnDownloadCsv = document.getElementById("btnDownloadCsv");
+            const gasCodeBox = document.getElementById("gasCodeBox");
+            const btnCopyGasCode = document.getElementById("btnCopyGasCode");
+            const btnCloseSync = document.getElementById("btnCloseSync");
+            const toastEl = document.getElementById("toast");
+
+            // Google Apps Script 템플릿 코드
+            const GAS_SCRIPT_TEMPLATE = "접수 서비스는 이미 연결되어 있습니다. 전체 내역은 비공개 구글 시트에서 관리하세요.";
+
+            // 상태 변수
+            let isEditMode = false;
+            let selectedEl = null;
+            let activeImageTarget = null;
+            let toastTimer = null;
+            let logoClickCount = 0;
+            let logoClickTimer = null;
+            const defaults = { texts: {}, images: {} };
+
+            /* =========================================================
+               1. 토스트 알림 및 날짜·입력 보조 유틸리티
+               ========================================================= */
+            function showToast(msg) {
+                toastEl.textContent = msg;
+                toastEl.classList.add("show");
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toastEl.classList.remove("show");
+                }, 2600);
+            }
+
+            function getCurrentYearMonthDay() {
+                const now = new Date();
+                return {
+                    yy: String(now.getFullYear()).slice(-2),
+                    mm: String(now.getMonth() + 1).padStart(2, "0"),
+                    dd: String(now.getDate()).padStart(2, "0")
+                };
+            }
+
+            function initDates() {
+                const { yy, mm, dd } = getCurrentYearMonthDay();
+                const regY = document.getElementById("regStartYear");
+                const regM = document.getElementById("regStartMonth");
+                const oneY = document.getElementById("oneTimeYear");
+                const oneM = document.getElementById("oneTimeMonth");
+                const signY = document.getElementById("signYear");
+                const signM = document.getElementById("signMonth");
+                const signD = document.getElementById("signDay");
+
+                if (regY && !regY.value) regY.value = yy;
+                if (regM && !regM.value) regM.value = mm;
+                if (oneY && !oneY.value) oneY.value = yy;
+                if (oneM && !oneM.value) oneM.value = mm;
+                if (signY && !signY.value) signY.value = yy;
+                if (signM && !signM.value) signM.value = mm;
+                if (signD && !signD.value) signD.value = dd;
+            }
+
+            // 천 단위 콤마 자동 입력
+            document.querySelectorAll(".comma-input").forEach((input) => {
+                input.addEventListener("input", () => {
+                    const digits = input.value.replace(/[^\d]/g, "");
+                    input.value = digits ? Number(digits).toLocaleString("ko-KR") : "";
+                });
+            });
+
+            // 연락처 하이픈 자동 입력
+            signerPhone.addEventListener("input", () => {
+                const digits = signerPhone.value.replace(/[^\d]/g, "").slice(0, 11);
+                if (digits.length <= 3) {
+                    signerPhone.value = digits;
+                } else if (digits.length <= 7) {
+                    signerPhone.value = `${digits.slice(0, 3)}-${digits.slice(3)}`;
+                } else {
+                    signerPhone.value = `${digits.slice(0, 3)}-${digits.slice(3, 7)}-${digits.slice(7)}`;
+                }
+            });
+
+            // 01 정기 헌금 금액 버튼 선택/해제
+            regularAmountGrid.addEventListener("click", (e) => {
+                const btn = e.target.closest(".amount-btn");
+                if (!btn) return;
+                const wasActive = btn.classList.contains("active");
+                regularAmountGrid.querySelectorAll(".amount-btn").forEach((b) => b.classList.remove("active"));
+                if (!wasActive) {
+                    btn.classList.add("active");
+                    regOtherCheck.checked = false;
+                    regOtherAmount.value = "";
+                }
+            });
+
+            regOtherCheck.addEventListener("change", () => {
+                if (regOtherCheck.checked) {
+                    regularAmountGrid.querySelectorAll(".amount-btn").forEach((b) => b.classList.remove("active"));
+                    regOtherAmount.focus();
+                } else {
+                    regOtherAmount.value = "";
+                }
+            });
+
+            regOtherAmount.addEventListener("input", () => {
+                if (regOtherAmount.value.trim()) {
+                    regOtherCheck.checked = true;
+                    regularAmountGrid.querySelectorAll(".amount-btn").forEach((b) => b.classList.remove("active"));
+                }
+            });
+
+            /* =========================================================
+               2. 섹션 03: 후원 물품 행 동적 추가/삭제
+               ========================================================= */
+            function createItemRow() {
+                const { yy, mm } = getCurrentYearMonthDay();
+                const row = document.createElement("div");
+                row.className = "item-row";
+                row.innerHTML = `
+                    <div class="item-mobile-top">
+                        <span class="item-mobile-title">후원 품목</span>
+                        <button type="button" class="remove-row-btn" title="품목 삭제" aria-label="품목 삭제">✕</button>
+                    </div>
+                    <div class="item-cell">
+                        <span class="item-mobile-label">품목</span>
+                        <input type="text" class="item-input item-name" placeholder="후원 품목 입력">
+                    </div>
+                    <div class="item-cell">
+                        <span class="item-mobile-label">수량</span>
+                        <input type="text" class="item-input item-qty-input item-qty" placeholder="수량">
+                    </div>
+                    <div class="item-cell item-cell-date">
+                        <span class="item-mobile-label">헌물 시기</span>
+                        <div class="date-inline">
+                            <span>20</span>
+                            <input type="text" class="line-input num-short item-year" inputmode="numeric" maxlength="2" value="${yy}" placeholder="${yy}">
+                            <span>년</span>
+                            <input type="text" class="line-input num-short item-month" inputmode="numeric" maxlength="2" value="${mm}" placeholder="${mm}">
+                            <span>월</span>
+                        </div>
+                    </div>
+                    <div class="item-desktop-remove" style="text-align:center;">
+                        <button type="button" class="remove-row-btn" title="품목 삭제" aria-label="품목 삭제">✕</button>
+                    </div>
+                `;
+
+                row.querySelectorAll(".remove-row-btn").forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        const allRows = itemsContainer.querySelectorAll(".item-row");
+                        if (allRows.length <= 1) {
+                            row.querySelector(".item-name").value = "";
+                            row.querySelector(".item-qty").value = "";
+                            row.querySelector(".item-year").value = yy;
+                            row.querySelector(".item-month").value = mm;
+                            showToast("최소 1개의 품목 행이 유지되며 입력 내용만 비웠습니다.");
+                        } else {
+                            row.remove();
+                        }
+                    });
+                });
+
+                itemsContainer.appendChild(row);
+            }
+
+            btnAddItem.addEventListener("click", () => {
+                createItemRow();
+            });
+
+            /* =========================================================
+               3. 관리자 비주얼 편집 모드 (이동 / 크기 조절 / 텍스트·이미지 저장)
+               ========================================================= */
+            function getPoint(e) {
+                if (e.touches && e.touches.length > 0) {
+                    return { x: e.touches[0].clientX, y: e.touches[0].clientY };
+                }
+                return { x: e.clientX, y: e.clientY };
+            }
+
+            function getTranslate(el) {
+                return {
+                    tx: parseFloat(el.dataset.tx || "0") || 0,
+                    ty: parseFloat(el.dataset.ty || "0") || 0
+                };
+            }
+
+            function setTranslate(el, tx, ty) {
+                const rx = Math.round(tx);
+                const ry = Math.round(ty);
+                el.dataset.tx = String(rx);
+                el.dataset.ty = String(ry);
+                if (rx === 0 && ry === 0) {
+                    el.style.transform = "";
+                } else {
+                    el.style.transform = `translate(${rx}px, ${ry}px)`;
+                }
+            }
+
+            function getCleanInnerHtml(el) {
+                const clone = el.cloneNode(true);
+                clone.querySelectorAll(".edit-mini-bar, .resize-handle, .text-resize-handle, .edit-dim-badge").forEach((n) => n.remove());
+                return clone.innerHTML;
+            }
+
+            function captureDefaults() {
+                document.querySelectorAll(".editable-text").forEach((el) => {
+                    const id = el.dataset.editId;
+                    if (id) {
+                        defaults.texts[id] = { html: getCleanInnerHtml(el) };
+                    }
+                });
+                document.querySelectorAll(".editable-image").forEach((el) => {
+                    const id = el.dataset.imageId;
+                    if (id) {
+                        defaults.images[id] = {
+                            html: getCleanInnerHtml(el),
+                            width: el.style.width || ""
+                        };
+                    }
+                });
+            }
+
+            function saveEditsToLocal() {
+                try {
+                    const data = { texts: {}, images: {} };
+                    document.querySelectorAll(".editable-text").forEach((el) => {
+                        const id = el.dataset.editId;
+                        if (!id) return;
+                        const { tx, ty } = getTranslate(el);
+                        data.texts[id] = {
+                            html: getCleanInnerHtml(el),
+                            fontSize: el.style.fontSize || "",
+                            tx,
+                            ty
+                        };
+                    });
+                    document.querySelectorAll(".editable-image").forEach((el) => {
+                        const id = el.dataset.imageId;
+                        if (!id) return;
+                        const { tx, ty } = getTranslate(el);
+                        data.images[id] = {
+                            html: getCleanInnerHtml(el),
+                            width: el.style.width || "",
+                            tx,
+                            ty
+                        };
+                    });
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+                } catch (err) {
+                    // localStorage 용량 초과 등 예외 무시
+                }
+            }
+
+            function loadEditsFromLocal() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (!raw) return;
+                    const data = JSON.parse(raw);
+                    if (data.texts) {
+                        document.querySelectorAll(".editable-text").forEach((el) => {
+                            const saved = data.texts[el.dataset.editId];
+                            if (!saved) return;
+                            if (typeof saved.html === "string") el.innerHTML = saved.html;
+                            if (saved.fontSize) el.style.fontSize = saved.fontSize;
+                            if (saved.tx || saved.ty) setTranslate(el, saved.tx || 0, saved.ty || 0);
+                        });
+                    }
+                    if (data.images) {
+                        document.querySelectorAll(".editable-image").forEach((el) => {
+                            const saved = data.images[el.dataset.imageId];
+                            if (!saved) return;
+                            if (typeof saved.html === "string") el.innerHTML = saved.html;
+                            if (saved.width) el.style.width = saved.width;
+                            if (saved.tx || saved.ty) setTranslate(el, saved.tx || 0, saved.ty || 0);
+                        });
+                    }
+                } catch (err) {
+                    // 파싱 오류 무시
+                }
+            }
+
+            function clearSelection() {
+                if (selectedEl) {
+                    selectedEl.classList.remove("edit-selected");
+                    selectedEl.removeAttribute("contenteditable");
+                    selectedEl.querySelectorAll(".edit-mini-bar, .resize-handle, .text-resize-handle, .edit-dim-badge").forEach((n) => n.remove());
+                    selectedEl = null;
+                }
+            }
+
+            function enterEditMode() {
+                isEditMode = true;
+                body.classList.add("edit-mode");
+                showToast("편집 모드가 활성화되었습니다.");
+            }
+
+            function exitEditMode() {
+                clearSelection();
+                isEditMode = false;
+                body.classList.remove("edit-mode");
+                saveEditsToLocal();
+            }
+
+            floatingEditBtn.addEventListener("click", enterEditMode);
+            btnFinishEdit.addEventListener("click", () => {
+                exitEditMode();
+                showToast("편집 내용이 저장되었습니다.");
+            });
+
+            function selectEditableElement(el) {
+                if (selectedEl === el) return;
+                clearSelection();
+                selectedEl = el;
+                el.classList.add("edit-selected");
+                if (el.classList.contains("editable-image")) {
+                    attachImageControls(el);
+                } else if (el.classList.contains("editable-text")) {
+                    attachTextControls(el);
+                }
+            }
+
+            function attachImageControls(el) {
+                const miniBar = document.createElement("div");
+                miniBar.className = "edit-mini-bar";
+                miniBar.innerHTML = `
+                    <button type="button" data-act="change">🖼️ 이미지 변경</button>
+                    <button type="button" data-act="reset">↺ 기본 복원</button>
+                `;
+
+                miniBar.addEventListener("mousedown", (e) => e.stopPropagation());
+                miniBar.addEventListener("touchstart", (e) => e.stopPropagation());
+                miniBar.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    const act = e.target.dataset.act;
+                    if (act === "change") {
+                        activeImageTarget = el;
+                        hiddenImageInput.value = "";
+                        hiddenImageInput.click();
+                    } else if (act === "reset") {
+                        const def = defaults.images[el.dataset.imageId];
+                        if (def) {
+                            clearSelection();
+                            el.innerHTML = def.html;
+                            el.style.width = def.width;
+                            setTranslate(el, 0, 0);
+                            saveEditsToLocal();
+                            selectEditableElement(el);
+                            showToast("기본 이미지와 크기로 복원했습니다.");
+                        }
+                    }
+                });
+
+                const dimBadge = document.createElement("div");
+                dimBadge.className = "edit-dim-badge";
+                const updateDim = () => {
+                    const rect = el.getBoundingClientRect();
+                    dimBadge.textContent = `${Math.round(rect.width)} × ${Math.round(rect.height)}px`;
+                };
+                updateDim();
+
+                el.appendChild(miniBar);
+                el.appendChild(dimBadge);
+
+                ["nw", "ne", "sw", "se"].forEach((corner) => {
+                    const handle = document.createElement("div");
+                    handle.className = `resize-handle ${corner}`;
+                    const startResize = (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        const startPt = getPoint(e);
+                        const startWidth = el.getBoundingClientRect().width;
+                        const dirX = corner.includes("e") ? 1 : -1;
+
+                        const onMove = (ev) => {
+                            const pt = getPoint(ev);
+                            const dx = (pt.x - startPt.x) * dirX;
+                            const newW = Math.max(24, Math.min(520, startWidth + dx));
+                            el.style.width = `${Math.round(newW)}px`;
+                            updateDim();
+                        };
+
+                        const onEnd = () => {
+                            window.removeEventListener("mousemove", onMove);
+                            window.removeEventListener("mouseup", onEnd);
+                            window.removeEventListener("touchmove", onMove);
+                            window.removeEventListener("touchend", onEnd);
+                            saveEditsToLocal();
+                        };
+
+                        window.addEventListener("mousemove", onMove);
+                        window.addEventListener("mouseup", onEnd);
+                        window.addEventListener("touchmove", onMove, { passive: false });
+                        window.addEventListener("touchend", onEnd);
+                    };
+
+                    handle.addEventListener("mousedown", startResize);
+                    handle.addEventListener("touchstart", startResize, { passive: false });
+                    el.appendChild(handle);
+                });
+            }
+
+            function attachTextControls(el) {
+                const miniBar = document.createElement("div");
+                miniBar.className = "edit-mini-bar";
+                miniBar.innerHTML = `
+                    <button type="button" data-act="edit">✏️ 글자 수정</button>
+                    <button type="button" data-act="smaller">A-</button>
+                    <button type="button" data-act="larger">A+</button>
+                    <button type="button" data-act="reset">↺ 위치/크기 복원</button>
+                `;
+
+                miniBar.addEventListener("mousedown", (e) => e.stopPropagation());
+                miniBar.addEventListener("touchstart", (e) => e.stopPropagation());
+                miniBar.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    const act = e.target.dataset.act;
+                    if (act === "edit") {
+                        enableInlineTextEdit(el);
+                    } else if (act === "smaller" || act === "larger") {
+                        const curr = parseFloat(window.getComputedStyle(el).fontSize) || 16;
+                        const next = Math.max(10, Math.min(96, curr + (act === "larger" ? 2 : -2)));
+                        el.style.fontSize = `${Math.round(next)}px`;
+                        saveEditsToLocal();
+                    } else if (act === "reset") {
+                        el.style.fontSize = "";
+                        setTranslate(el, 0, 0);
+                        saveEditsToLocal();
+                        showToast("텍스트 위치와 크기를 복원했습니다.");
+                    }
+                });
+
+                const resizeHandle = document.createElement("div");
+                resizeHandle.className = "text-resize-handle";
+                resizeHandle.textContent = "↘";
+                resizeHandle.title = "드래그하여 글자 크기 조절";
+
+                const startFontResize = (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const startPt = getPoint(e);
+                    const startSize = parseFloat(window.getComputedStyle(el).fontSize) || 16;
+
+                    const onMove = (ev) => {
+                        const pt = getPoint(ev);
+                        const delta = (pt.x - startPt.x + pt.y - startPt.y) * 0.25;
+                        const newSize = Math.max(10, Math.min(96, startSize + delta));
+                        el.style.fontSize = `${Math.round(newSize)}px`;
+                    };
+
+                    const onEnd = () => {
+                        window.removeEventListener("mousemove", onMove);
+                        window.removeEventListener("mouseup", onEnd);
+                        window.removeEventListener("touchmove", onMove);
+                        window.removeEventListener("touchend", onEnd);
+                        saveEditsToLocal();
+                    };
+
+                    window.addEventListener("mousemove", onMove);
+                    window.addEventListener("mouseup", onEnd);
+                    window.addEventListener("touchmove", onMove, { passive: false });
+                    window.addEventListener("touchend", onEnd);
+                };
+
+                resizeHandle.addEventListener("mousedown", startFontResize);
+                resizeHandle.addEventListener("touchstart", startFontResize, { passive: false });
+
+                el.appendChild(miniBar);
+                el.appendChild(resizeHandle);
+            }
+
+            function enableInlineTextEdit(el) {
+                el.querySelectorAll(".edit-mini-bar, .text-resize-handle").forEach((n) => n.remove());
+                el.setAttribute("contenteditable", "true");
+                el.focus();
+            }
+
+            // 드래그 이동 처리
+            function startDragMove(e, el) {
+                if (!isEditMode) return;
+                if (el.getAttribute("contenteditable") === "true") return;
+                if (e.target.closest(".edit-mini-bar, .resize-handle, .text-resize-handle")) return;
+
+                selectEditableElement(el);
+                const startPt = getPoint(e);
+                const { tx: initX, ty: initY } = getTranslate(el);
+                let moved = false;
+
+                const onMove = (ev) => {
+                    const pt = getPoint(ev);
+                    const dx = pt.x - startPt.x;
+                    const dy = pt.y - startPt.y;
+                    if (Math.abs(dx) > 3 || Math.abs(dy) > 3) {
+                        moved = true;
+                        setTranslate(el, initX + dx, initY + dy);
+                    }
+                };
+
+                const onEnd = () => {
+                    window.removeEventListener("mousemove", onMove);
+                    window.removeEventListener("mouseup", onEnd);
+                    window.removeEventListener("touchmove", onMove);
+                    window.removeEventListener("touchend", onEnd);
+                    if (moved) saveEditsToLocal();
+                };
+
+                window.addEventListener("mousemove", onMove);
+                window.addEventListener("mouseup", onEnd);
+                window.addEventListener("touchmove", onMove, { passive: false });
+                window.addEventListener("touchend", onEnd);
+            }
+
+            document.querySelectorAll(".editable-text, .editable-image").forEach((el) => {
+                el.addEventListener("mousedown", (e) => {
+                    if (!isEditMode) return;
+                    startDragMove(e, el);
+                });
+                el.addEventListener("touchstart", (e) => {
+                    if (!isEditMode) return;
+                    startDragMove(e, el);
+                }, { passive: true });
+                el.addEventListener("dblclick", (e) => {
+                    if (!isEditMode) return;
+                    e.stopPropagation();
+                    if (el.classList.contains("editable-text")) {
+                        selectEditableElement(el);
+                        enableInlineTextEdit(el);
+                    } else if (el.classList.contains("editable-image")) {
+                        activeImageTarget = el;
+                        hiddenImageInput.value = "";
+                        hiddenImageInput.click();
+                    }
+                });
+                if (el.classList.contains("editable-text")) {
+                    el.addEventListener("blur", () => {
+                        if (el.getAttribute("contenteditable") === "true") {
+                            el.removeAttribute("contenteditable");
+                            saveEditsToLocal();
+                        }
+                    });
+                }
+            });
+
+            // 바깥 영역 클릭 시 선택 해제
+            document.addEventListener("mousedown", (e) => {
+                if (!isEditMode) return;
+                if (!e.target.closest(".editable-text, .editable-image, .admin-toolbar")) {
+                    clearSelection();
+                }
+            });
+
+            // 이미지 파일 업로드 처리 (Data URL 변환)
+            hiddenImageInput.addEventListener("change", (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file || !activeImageTarget) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const target = activeImageTarget;
+                    clearSelection();
+                    target.innerHTML = `<img src="${ev.target.result}" alt="사용자 업로드 이미지">`;
+                    saveEditsToLocal();
+                    selectEditableElement(target);
+                    showToast("이미지가 변경되었습니다. 모서리를 드래그해 크기를 조절하세요.");
+                };
+                reader.readAsDataURL(file);
+            });
+
+            /* =========================================================
+               4. 약정서 제출 및 결과 모달 / 클립보드 복사 / 구글 시트 연동
+               ========================================================= */
+            function getActiveGasUrl() {
+                const saved = localStorage.getItem(GAS_URL_KEY);
+                if (saved && saved.trim()) return saved.trim();
+                const embedded = body.getAttribute("data-gas-url");
+                return embedded ? embedded.trim() : "";
+            }
+
+            function getLocalSubmissions() {
+                try {
+                    const raw = localStorage.getItem(SUBMISSIONS_KEY);
+                    return raw ? JSON.parse(raw) : [];
+                } catch (err) {
+                    return [];
+                }
+            }
+
+            function saveLocalSubmission(record) {
+                try {
+                    const list = getLocalSubmissions();
+                    list.push(record);
+                    localStorage.setItem(SUBMISSIONS_KEY, JSON.stringify(list));
+                } catch (err) {
+                    // localStorage 오류 무시
+                }
+            }
+
+            function updateSyncModalUI() {
+                const url = getActiveGasUrl();
+                gasUrlInput.value = url;
+                if (url) {
+                    gasStatusBadge.textContent = "연결됨";
+                    gasStatusBadge.style.background = "#dcfce7";
+                    gasStatusBadge.style.color = "#15803d";
+                } else {
+                    gasStatusBadge.textContent = "미연결";
+                    gasStatusBadge.style.background = "#e2e8f0";
+                    gasStatusBadge.style.color = "#475569";
+                }
+                const localCount = getLocalSubmissions().length;
+                submissionCountText.textContent = url
+                    ? `시트 연동됨 (로컬 ${localCount}건)`
+                    : `로컬 기록 ${localCount}건`;
+            }
+
+            function copyTextFallback(text, successMsg) {
+                const ta = document.createElement("textarea");
+                ta.value = text;
+                ta.style.position = "fixed";
+                ta.style.left = "-9999px";
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                    document.execCommand("copy");
+                    showToast(successMsg);
+                } catch (err) {
+                    showToast("복사에 실패했습니다. 직접 선택해 복사해 주세요.");
+                }
+                document.body.removeChild(ta);
+            }
+
+            function escapeCsvCell(val) {
+                const str = String(val == null ? "" : val).replace(/\r?\n/g, " ");
+                if (/[",]/.test(str)) {
+                    return `"${str.replace(/"/g, '""')}"`;
+                }
+                return str;
+            }
+
+            function triggerCsvDownload(rows) {
+                const csvBody = rows.map((r) => r.map(escapeCsvCell).join(",")).join("\r\n");
+                const blob = new Blob(["\uFEFF" + csvBody], { type: "text/csv;charset=utf-8;" });
+                const url = URL.createObjectURL(blob);
+                const now = new Date();
+                const dateTag = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}`;
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = `함께하는교회_약정서내역_${dateTag}.csv`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }
+
+            pledgeForm.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                if (isEditMode) {
+                    showToast("편집 모드를 종료한 후 제출할 수 있습니다.");
+                    return;
+                }
+
+                const nameInput = document.getElementById("signerName");
+                const name = nameInput.value.trim();
+                if (!name) {
+                    showToast("성함을 입력해 주세요.");
+                    nameInput.focus();
+                    return;
+                }
+
+                const phone = signerPhone.value.trim();
+                const signDate = `20${document.getElementById("signYear").value || "__"}년 ${document.getElementById("signMonth").value || "__"}월 ${document.getElementById("signDay").value || "__"}일`;
+
+                // 01 정기 헌금
+                const activeBtn = regularAmountGrid.querySelector(".amount-btn.active");
+                let regAmountStr = "";
+                if (activeBtn) {
+                    regAmountStr = activeBtn.dataset.amount;
+                } else if (regOtherCheck.checked && regOtherAmount.value.trim()) {
+                    regAmountStr = regOtherAmount.value.trim() + "원";
+                }
+                const regStartStr = `20${document.getElementById("regStartYear").value || "__"}년 ${document.getElementById("regStartMonth").value || "__"}월부터`;
+
+                // 02 일시 헌금
+                const oneTimeAmt = document.getElementById("oneTimeAmount").value.trim();
+                const oneTimeDate = `20${document.getElementById("oneTimeYear").value || "__"}년 ${document.getElementById("oneTimeMonth").value || "__"}월`;
+
+                // 03 후원 물품
+                const itemLines = [];
+                itemsContainer.querySelectorAll(".item-row").forEach((row) => {
+                    const iName = row.querySelector(".item-name").value.trim();
+                    const iQty = row.querySelector(".item-qty").value.trim();
+                    const iY = row.querySelector(".item-year").value.trim();
+                    const iM = row.querySelector(".item-month").value.trim();
+                    if (iName || iQty) {
+                        const datePart = (iY || iM) ? ` (20${iY || "__"}년 ${iM || "__"}월)` : "";
+                        itemLines.push(`- ${iName || "품목 미입력"} / 수량: ${iQty || "-"}${datePart}`);
+                    }
+                });
+
+                const now = new Date();
+                const submittedAt = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+
+                const payload = {
+                    submittedAt,
+                    signDate,
+                    name,
+                    phone,
+                    regAmount: regAmountStr,
+                    regStart: regAmountStr ? regStartStr : "",
+                    oneTimeAmount: oneTimeAmt,
+                    oneTimeDate: oneTimeAmt ? oneTimeDate : "",
+                    items: itemLines.join(" | ")
+                };
+
+                // 중복 클릭 방지 및 전송 중 상태 표시
+                const originalBtnText = submitBtn.textContent;
+                submitBtn.disabled = true;
+                submitBtn.textContent = "전송 중...";
+
+                const gasUrl = getActiveGasUrl();
+                try {
+                    if (!gasUrl) throw new Error("접수 주소가 연결되지 않았습니다.");
+                    const response = await fetch(gasUrl, {
+                        method: "POST",
+                        headers: { "Content-Type": "text/plain;charset=utf-8" },
+                        body: JSON.stringify(payload)
+                    });
+                    const result = await response.json();
+                    if (result.status !== "ok") throw new Error(result.message || "접수에 실패했습니다.");
+                } catch (err) {
+                    showToast("접수를 확인하지 못했습니다. 입력 내용은 유지됩니다. 잠시 후 다시 시도해 주세요.");
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = originalBtnText;
+                    return;
+                }
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalBtnText;
+
+                const lines = [
+                    "[함께하는교회 세움 파트너십 약정서]",
+                    `작성일: ${signDate}`,
+                    `성함: ${name}${phone ? " (" + phone + ")" : ""}`,
+                    "--------------------------------"
+                ];
+
+                if (regAmountStr) {
+                    lines.push(`01. 정기 헌금: 월 ${regAmountStr} (${regStartStr})`);
+                }
+                if (oneTimeAmt) {
+                    lines.push(`02. 일시 헌금: ${oneTimeAmt}원 (${oneTimeDate})`);
+                }
+                if (itemLines.length > 0) {
+                    lines.push("03. 후원 물품:");
+                    lines.push(...itemLines);
+                }
+                if (!regAmountStr && !oneTimeAmt && itemLines.length === 0) {
+                    lines.push("※ 기도와 마음으로 함께 동참합니다.");
+                }
+
+                summaryContent.textContent = lines.join("\n");
+                summaryModal.classList.add("open");
+            });
+
+            btnCopySummary.addEventListener("click", () => {
+                copyTextFallback(summaryContent.textContent, "약정 내용이 클립보드에 복사되었습니다.");
+            });
+
+            btnCloseSummary.addEventListener("click", () => {
+                summaryModal.classList.remove("open");
+            });
+
+            summaryModal.addEventListener("click", (e) => {
+                if (e.target === summaryModal) summaryModal.classList.remove("open");
+            });
+
+            // 연동 및 엑셀 모달 이벤트
+            btnOpenSync.addEventListener("click", () => {
+                gasCodeBox.value = GAS_SCRIPT_TEMPLATE;
+                updateSyncModalUI();
+                integrationModal.classList.add("open");
+            });
+
+            btnCloseSync.addEventListener("click", () => {
+                integrationModal.classList.remove("open");
+            });
+
+            integrationModal.addEventListener("click", (e) => {
+                if (e.target === integrationModal) integrationModal.classList.remove("open");
+            });
+
+            btnSaveGasUrl.addEventListener("click", () => {
+                const url = gasUrlInput.value.trim();
+                if (url && !/^https?:\/\//i.test(url)) {
+                    showToast("올바른 웹 앱 URL(https://...)을 입력해 주세요.");
+                    return;
+                }
+                if (url) {
+                    localStorage.setItem(GAS_URL_KEY, url);
+                    body.setAttribute("data-gas-url", url);
+                    showToast("구글 시트·메일 연동 URL이 저장되었습니다.");
+                } else {
+                    localStorage.removeItem(GAS_URL_KEY);
+                    body.setAttribute("data-gas-url", "");
+                    showToast("연동 URL이 해제되었습니다.");
+                }
+                updateSyncModalUI();
+            });
+
+            btnCopyGasCode.addEventListener("click", () => {
+                copyTextFallback(GAS_SCRIPT_TEMPLATE, "Apps Script 코드가 클립보드에 복사되었습니다.");
+            });
+
+            btnDownloadCsv.addEventListener("click", () => {
+                window.open("https://docs.google.com/spreadsheets/d/1HfpRShvEf_AGzxXsJjBNRLFgokUtziMvi8SPJAecl1M/edit", "_blank", "noopener,noreferrer");
+            });
+
+            // 초기화 모달
+            btnResetAll.addEventListener("click", () => {
+                resetModal.classList.add("open");
+            });
+
+            btnCancelReset.addEventListener("click", () => {
+                resetModal.classList.remove("open");
+            });
+
+            btnConfirmReset.addEventListener("click", () => {
+                clearSelection();
+                localStorage.removeItem(STORAGE_KEY);
+                document.querySelectorAll(".editable-text").forEach((el) => {
+                    const def = defaults.texts[el.dataset.editId];
+                    if (def) {
+                        el.innerHTML = def.html;
+                        el.style.fontSize = "";
+                        setTranslate(el, 0, 0);
+                    }
+                });
+                document.querySelectorAll(".editable-image").forEach((el) => {
+                    const def = defaults.images[el.dataset.imageId];
+                    if (def) {
+                        el.innerHTML = def.html;
+                        el.style.width = def.width;
+                        setTranslate(el, 0, 0);
+                    }
+                });
+                resetModal.classList.remove("open");
+                showToast("모든 디자인과 텍스트가 기본값으로 초기화되었습니다.");
+            });
+
+            // 배포용 HTML 파일 저장
+            btnExportHtml.addEventListener("click", () => {
+                exitEditMode();
+
+                const activeGasUrl = getActiveGasUrl();
+                const cloneDoc = document.documentElement.cloneNode(true);
+                const cloneBody = cloneDoc.querySelector("body");
+                cloneBody.classList.remove("edit-mode", "unlock-edit");
+                cloneBody.setAttribute("data-deployed", "true");
+                cloneBody.setAttribute("data-gas-url", activeGasUrl);
+
+                // 편집 잔여 UI 완전 제거
+                cloneDoc.querySelectorAll(".edit-mini-bar, .resize-handle, .text-resize-handle, .edit-dim-badge").forEach((n) => n.remove());
+                cloneDoc.querySelectorAll(".edit-selected").forEach((n) => n.classList.remove("edit-selected"));
+                cloneDoc.querySelectorAll("[contenteditable]").forEach((n) => n.removeAttribute("contenteditable"));
+
+                // 입력된 폼 값 및 후원 물품 컨테이너 비우기 (열 때 정확히 2개 기본 행 생성)
+                cloneDoc.querySelectorAll("input[type='text'], input[type='tel']").forEach((inp) => {
+                    inp.setAttribute("value", "");
+                });
+                cloneDoc.querySelectorAll("input[type='checkbox']").forEach((chk) => {
+                    chk.removeAttribute("checked");
+                });
+                cloneDoc.querySelectorAll(".amount-btn.active").forEach((btn) => {
+                    btn.classList.remove("active");
+                });
+                const cloneItems = cloneDoc.querySelector("#itemsContainer");
+                if (cloneItems) cloneItems.innerHTML = "";
+
+                // 모달 및 토스트 닫힘 상태 보장
+                cloneDoc.querySelectorAll(".modal-backdrop.open").forEach((m) => m.classList.remove("open"));
+                const cloneToast = cloneDoc.querySelector("#toast");
+                if (cloneToast) {
+                    cloneToast.classList.remove("show");
+                    cloneToast.textContent = "";
+                }
+
+                const htmlString = "<!DOCTYPE html>\n" + cloneDoc.outerHTML;
+                const blob = new Blob([htmlString], { type: "text/html;charset=utf-8" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = "index.html";
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+
+                showToast("깃허브 배포용 index.html 파일이 다운로드되었습니다.");
+            });
+
+            // 배포본에서 하단 로고 5번 클릭 시 편집 버튼 잠금 해제
+            footerLogoSlot.addEventListener("click", () => {
+                if (isEditMode) return;
+                if (body.getAttribute("data-deployed") !== "true") return;
+                logoClickCount += 1;
+                clearTimeout(logoClickTimer);
+                logoClickTimer = setTimeout(() => { logoClickCount = 0; }, 2000);
+                if (logoClickCount >= 5) {
+                    logoClickCount = 0;
+                    body.classList.add("unlock-edit");
+                    showToast("관리자 편집 버튼이 활성화되었습니다.");
+                }
+            });
+
+            /* =========================================================
+               7. 페이지 초기 실행
+               ========================================================= */
+            function initApp() {
+                captureDefaults();
+                loadEditsFromLocal();
+                initDates();
+                gasCodeBox.value = GAS_SCRIPT_TEMPLATE;
+
+                // 항상 컨테이너를 비운 뒤 기본 2개 행만 생성 (배포본 중복 방지)
+                itemsContainer.innerHTML = "";
+                createItemRow();
+                createItemRow();
+
+                // URL에 ?edit=1 이 있으면 배포본에서도 편집 버튼 표시
+                if (new URLSearchParams(window.location.search).get("edit") === "1") {
+                    body.classList.add("unlock-edit");
+                }
+            }
+
+            if (document.readyState === "loading") {
+                window.addEventListener("DOMContentLoaded", initApp);
+            } else {
+                initApp();
+            }
+        })();
+    </script>
+
+</body></html>
