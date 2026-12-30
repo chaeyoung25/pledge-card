@@ -274,7 +274,9 @@
             gap: 16px;
         }
 
-        .regular-timing { display:grid; grid-template-columns:minmax(190px,.85fr) minmax(0,1.4fr); gap:18px; width:100%; }
+        .regular-other-row { margin-left:108px; }
+        @media(max-width:600px) { .regular-other-row { margin-left:0; } }
+        .regular-timing { display:grid; grid-template-columns:minmax(220px,1.15fr) minmax(0,1.4fr); gap:18px; width:100%; }
         .timing-block { min-width:0; }
         .timing-block > .label-pill { display:inline-block; margin-bottom:10px; }
         .period-options { display:flex; flex-wrap:wrap; gap:7px; }
@@ -1416,6 +1418,20 @@
                         </div>
                     </div>
 
+                    <div class="regular-other-row">
+                            <div class="other-amount-row">
+                                <label class="custom-check-label">
+                                    <input type="checkbox" id="regOtherCheck">
+                                    <span>기타</span>
+                                </label>
+                                <div class="amount-input-wrap">
+                                    <span>(</span>
+                                    <input type="text" id="regOtherAmount" class="line-input comma-input" inputmode="numeric" placeholder="금액 직접 입력" aria-label="기타 정기 헌금 금액" value="">
+                                    <span>원 )</span>
+                                </div>
+                            </div>
+                    </div>
+
                     <div class="regular-timing">
                         <div class="timing-block">
                             <span class="label-pill editable-text" data-edit-id="sec01StartLabel">시작 시기</span>
@@ -1439,21 +1455,6 @@
                             <div class="period-other">
                                 <label class="custom-check-label"><input type="radio" name="regPeriod" value="other" id="regPeriodOther"><span>기타</span></label>
                                 <input type="text" id="regPeriodYears" class="line-input" inputmode="numeric" maxlength="3" aria-label="기타 헌금 기간 (년)" value=""><span>년</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div>
-                        <div>
-                            <div class="other-amount-row">
-                                <label class="custom-check-label">
-                                    <input type="checkbox" id="regOtherCheck">
-                                    <span>기타</span>
-                                </label>
-                                <div class="amount-input-wrap">
-                                    <span>(</span>
-                                    <input type="text" id="regOtherAmount" class="line-input comma-input" inputmode="numeric" placeholder="금액 직접 입력" aria-label="기타 정기 헌금 금액" value="">
-                                    <span>원 )</span>
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -2653,3 +2654,4 @@
     </script>
 
 </body></html>
+
